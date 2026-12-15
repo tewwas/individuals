@@ -166,34 +166,109 @@ using namespace std;
 // 30 5
 // Вывод - ничего
 
-bool isSymmetric(int n) {
-    int x = n, rev = 0;
-    while (x > 0) {
-        rev = rev * 10 + x % 10;
-        x /= 10;
-    }
-    return n == rev;
-}
+// bool isSymmetric(int n) {
+//     int x = n, rev = 0;
+//     while (x > 0) {
+//         rev = rev * 10 + x % 10;
+//         x /= 10;
+//     }
+//     return n == rev;
+// }
+
+// int main() {
+//     int n, m;
+//     cin >> n >> m;
+//     int a[50][30];
+
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> a[i][j];
+//         }
+//     }
+
+//     for (int i = 0; i < n; i++) {
+//         int sum = 0;
+//         for (int j = 0; j < m; j++) {
+//             sum += a[i][j];
+//         }
+//         if (isSymmetric(sum)) {
+//             cout << i + 1 << " ";
+//         }
+//     }
+//     return 0;
+// }
+
+
+// Задание 5
+
+// Тесты:
+// 1) Ввод:
+// 4
+// Bread
+// 0.5 40
+// Bread
+// 0.3 60
+// Bread
+// 0.7 30
+// Milk
+// 1.0 100
+// Bread
+// Вывод: Bread 0.3 60
+// 2) Ввод:
+// 3
+// Green Apple
+// 0.5 100
+// Green Apple
+// 0.3 200
+// Red Apple
+// 0.2 150
+// Green Apple
+// Вывод: Green Apple 0.3 200
+
+struct PRICE {
+    string name;
+    double weight;
+    double price;
+};
 
 int main() {
-    int n, m;
-    cin >> n >> m;
-    int a[50][30];
+    int n;
+    cin >> n;
+    cin.ignore();
+    PRICE a[50];
 
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-            cin >> a[i][j];
+        getline(cin, a[i].name);
+        cin >> a[i].weight >> a[i].price;
+        cin.ignore();
+    }
+
+    string type;
+    getline(cin, type);
+    double minWeight = 1000000;
+    bool is_found = false;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i].name == type && a[i].price <= 500) {
+            if (a[i].weight < minWeight) {
+                minWeight = a[i].weight;
+                is_found = true;
+            }
         }
     }
 
-    for (int i = 0; i < n; i++) {
-        int sum = 0;
-        for (int j = 0; j < m; j++) {
-            sum += a[i][j];
+    if (is_found) {
+        bool first = true;
+        for (int i = 0; i < n; i++) {
+            if (a[i].name == type && a[i].price <= 500 && a[i].weight == minWeight) {
+                if (!first) cout << ", ";
+                cout << a[i].name << " " << a[i].weight << " " << a[i].price;
+                first = false;
+            }
         }
-        if (isSymmetric(sum)) {
-            cout << i + 1 << " ";
-        }
+    }
+    else {
+        cout << "No suitable products";
     }
     return 0;
 }
