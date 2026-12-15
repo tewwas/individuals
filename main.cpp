@@ -2,7 +2,7 @@
 #include <cmath>
 using namespace std;
 
-//1
+//Задание 1
 // Тесты:
 // 1) Ввести в консоль одной строкой 1 1 3 2 3. 
 // Ожидаем y = 0.0212766;
@@ -32,7 +32,8 @@ using namespace std;
 // }
 
 
-//2
+//Задание 2
+
 // Тесты:
 // 1) Ввод : 6
 // 123 405 8 70 15 23
@@ -44,50 +45,108 @@ using namespace std;
 // 1 2 3 4
 // count = 4, sum = 9
 
+// int main() {
+//     int n;
+//     cin >> n;
+//     int count = 0;
+//     int a[50];
+//     for (int i = 0; i < n; i++) {
+//         cin >> a[i];
+//     }
+
+//     for (int i = 0; i < n; i++) {
+//         int x = abs(a[i]);
+//         bool is_found = true;
+//         if (x == 0) {
+//             is_found = false;
+//         }
+//         while (x > 0) {
+//             if (x % 10 == 0) {
+//                 is_found = false;
+//             }
+//             x /= 10;
+//         }
+//         if (is_found) {
+//             count++;
+//         }
+//     }
+
+//     int minElement = a[0];
+//     int minIndex = 0;
+
+//     for (int i = 1; i < n; i++) {
+//         if (a[i] < minElement) {
+//             minElement = a[i];
+//             minIndex = i;
+//         }
+//     }
+
+//     int sum = 0;
+
+//     for (int i = minIndex + 1; i < n; i++) {
+//         sum += a[i];
+//     }
+
+//     cout << "sum = " << sum;
+//     cout << " count = " << count;
+//     return 0;
+// }
+ 
+
+// Задание 3
+
+// Тесты:
+// 1) Ввод - 3 4
+// 1 2 3 4
+// 5 9 7 8
+// 6 0 2 1
+// Вывод - 9 2 3 4
+// 5 9 7 8
+// 6 0 9 1
+// 2) Ввод - 3 4
+// 1 2 3 4
+// 5 6 7 8
+// 9 0 2 1
+// Вывод - 1 2 3 4
+// 5 6 7 8
+// 9 0 2 1
+
+
 int main() {
-    int n;
-    cin >> n;
-    int count = 0;
-    int a[50];
+    int n, m;
+    cin >> n >> m;
+    int a[50][30];
     for (int i = 0; i < n; i++) {
-        cin >> a[i];
-    }
-
-    for (int i = 0; i < n; i++) {
-        int x = abs(a[i]);
-        bool is_found = true;
-        if (x == 0) {
-            is_found = false;
+        for (int j = 0; j < m; j++) {
+            cin >> a[i][j];
         }
-        while (x > 0) {
-            if (x % 10 == 0) {
-                is_found = false;
+    }
+    int max = a[0][0];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            if (a[i][j] > max) {
+                max = a[i][j];
             }
-            x /= 10;
-        }
-        if (is_found) {
-            count++;
         }
     }
 
-    int minElement = a[0];
-    int minIndex = 0;
-
-    for (int i = 1; i < n; i++) {
-        if (a[i] < minElement) {
-            minElement = a[i];
-            minIndex = i;
+    bool is_found = false;
+    for (int i = 0; i < n && i < m; i++) {
+        if (a[i][i] == max) {
+            is_found = true;
+        }
+    }
+    if (is_found) {
+        for (int i = 0; i < n && i < m; i++) {
+            a[i][i] = max;
         }
     }
 
-    int sum = 0;
-
-    for (int i = minIndex + 1; i < n; i++) {
-        sum += a[i];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cout << a[i][j] << " ";
+        }
+        cout << endl;
     }
-
-    cout << "sum = " << sum;
-    cout << " count = " << count;
     return 0;
 }
- 
