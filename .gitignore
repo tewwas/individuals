@@ -1,0 +1,12 @@
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dll
+.vscode/
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
