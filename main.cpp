@@ -111,42 +111,89 @@ using namespace std;
 // 5 6 7 8
 // 9 0 2 1
 
+// int main() {
+//     int n, m;
+//     cin >> n >> m;
+//     int a[50][30];
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> a[i][j];
+//         }
+//     }
+//     int max = a[0][0];
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             if (a[i][j] > max) {
+//                 max = a[i][j];
+//             }
+//         }
+//     }
+
+//     bool is_found = false;
+//     for (int i = 0; i < n && i < m; i++) {
+//         if (a[i][i] == max) {
+//             is_found = true;
+//         }
+//     }
+//     if (is_found) {
+//         for (int i = 0; i < n && i < m; i++) {
+//             a[i][i] = max;
+//         }
+//     }
+
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cout << a[i][j] << " ";
+//         }
+//         cout << endl;
+//     }
+//     return 0;
+// }
+
+
+// Задание 4
+
+// Тесты:
+// 1) Ввод - 4 3
+// 1 2 3
+// 10 20 30
+// 5 5 5
+// 100 20 1
+// Вывод - 1 4
+// 2) Ввод - 3 2
+// 12 3
+// 20 4
+// 30 5
+// Вывод - ничего
+
+bool isSymmetric(int n) {
+    int x = n, rev = 0;
+    while (x > 0) {
+        rev = rev * 10 + x % 10;
+        x /= 10;
+    }
+    return n == rev;
+}
 
 int main() {
     int n, m;
     cin >> n >> m;
     int a[50][30];
+
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> a[i][j];
         }
     }
-    int max = a[0][0];
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-            if (a[i][j] > max) {
-                max = a[i][j];
-            }
-        }
-    }
-
-    bool is_found = false;
-    for (int i = 0; i < n && i < m; i++) {
-        if (a[i][i] == max) {
-            is_found = true;
-        }
-    }
-    if (is_found) {
-        for (int i = 0; i < n && i < m; i++) {
-            a[i][i] = max;
-        }
-    }
 
     for (int i = 0; i < n; i++) {
+        int sum = 0;
         for (int j = 0; j < m; j++) {
-            cout << a[i][j] << " ";
+            sum += a[i][j];
         }
-        cout << endl;
+        if (isSymmetric(sum)) {
+            cout << i + 1 << " ";
+        }
     }
     return 0;
 }
